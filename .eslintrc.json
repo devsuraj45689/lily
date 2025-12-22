@@ -1,0 +1,16 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../features/*"],
+            "message": "Cross-feature imports are not allowed"
+          }
+        ]
+      }
+    ]
+  }
+}
