@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { getThemeScript } from "@/theme/initializeScript"
+import Script from "next/script"
+import "@radix-ui/themes/styles.css";
+import { Theme } from "@radix-ui/themes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +28,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+          <Script
+            id="theme-bootstrap"
+            strategy="beforeInteractive"
+            dangerouslySetInnerHTML={{
+              __html: getThemeScript(),
+            }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Theme accentColor="red">
+          {children}
+        </Theme>
       </body>
     </html>
   );
